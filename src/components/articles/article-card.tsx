@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { formatDate, type Article } from "../lib/api";
+import type { Article } from "@/lib/api/articles";
+import { formatCategory, formatDate } from "@/lib/format";
 
 export default function ArticleCard({ article }: { article: Article }) {
   return (
@@ -19,7 +20,7 @@ export default function ArticleCard({ article }: { article: Article }) {
       </div>
       <div className="flex flex-1 flex-col gap-2 p-4">
         <div className="flex items-center justify-between gap-2 text-xs text-zinc-500 dark:text-zinc-400">
-          <span className="uppercase tracking-wide">{article.category.replace("-", " ")}</span>
+          <span className="uppercase tracking-wide">{formatCategory(article.category)}</span>
           <time dateTime={article.publishedAt}>{formatDate(article.publishedAt)}</time>
         </div>
         <h3 className="text-lg font-semibold leading-snug group-hover:underline">{article.title}</h3>

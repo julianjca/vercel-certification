@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import Header from "../components/header";
-import Footer from "../components/footer";
+import SiteFooter from "@/components/layout/site-footer";
+import SiteHeader from "@/components/layout/site-header";
+import { site } from "@/lib/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -14,12 +15,16 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const description = "News, engineering deep dives, and customer stories from across the Vercel ecosystem.";
-
 export const metadata: Metadata = {
-  title: { default: "Vercel Daily", template: "%s | Vercel Daily" },
-  description,
-  openGraph: { type: "website", siteName: "Vercel Daily", title: "Vercel Daily", description, locale: "en_US" },
+  title: { default: site.name, template: `%s | ${site.name}` },
+  description: site.description,
+  openGraph: {
+    type: "website",
+    siteName: site.name,
+    title: site.name,
+    description: site.description,
+    locale: "en_US",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -29,9 +34,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <Header />
+        <SiteHeader />
         <main className="flex-1 flex flex-col">{children}</main>
-        <Footer />
+        <SiteFooter />
       </body>
     </html>
   );

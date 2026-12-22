@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getArticle, getBreakingNews } from "../lib/api";
+import { getArticle, getBreakingNews } from "@/lib/api/articles";
 
 export default async function BreakingNews() {
   const news = await getBreakingNews();
@@ -12,7 +12,7 @@ export default async function BreakingNews() {
       className="flex w-full items-center gap-3 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm hover:border-red-300 dark:border-red-900 dark:bg-red-950/40 dark:hover:border-red-800"
     >
       <span className="shrink-0 rounded bg-red-600 px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-white">
-        Breaking
+        Just in
       </span>
       <span className="truncate font-medium">{news.headline}</span>
     </Link>

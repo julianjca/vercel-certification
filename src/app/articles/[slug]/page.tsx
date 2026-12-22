@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import ArticleBody, { ArticleBodySkeleton } from "../../../components/article-body";
-import { getArticle } from "../../../lib/api";
+import ArticleBody, { ArticleBodySkeleton } from "@/components/articles/article-body";
+import { getArticle } from "@/lib/api/articles";
 
 async function FullArticle({ params }: Pick<PageProps<"/articles/[slug]">, "params">) {
   const article = await getArticle((await params).slug);

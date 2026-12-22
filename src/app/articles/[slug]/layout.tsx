@@ -2,8 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import Trending, { TrendingSkeleton } from "../../../components/trending";
-import { formatDate, getArticle, getArticles } from "../../../lib/api";
+import { ArticleGridSkeleton } from "@/components/articles/article-grid";
+import Trending from "@/components/articles/trending";
+import { getArticle, getArticles } from "@/lib/api/articles";
+import { formatCategory, formatDate } from "@/lib/format";
+import { site } from "@/lib/site";
 
 export async function generateStaticParams() {
   const articles = await getArticles({ limit: "100" });
@@ -20,7 +23,7 @@ export async function generateMetadata({ params }: LayoutProps<"/articles/[slug]
     authors: [{ name: article.author.name }],
     openGraph: {
       type: "article",
-      siteName: "Vercel Daily",
+      siteName: site.name,
       title: article.title,
       description: article.excerpt,
       url: `/articles/${article.slug}`,
@@ -39,13 +42,13 @@ async function ArticleHeader({ params }: Pick<LayoutProps<"/articles/[slug]">, "
   return (
     <>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-zinc-500 dark:text-zinc-400">
-        <span className="uppercase tracking-wide">{article.category.replace("-", " ")}</span>
+        <span className="uppercase tracking-wide">{formatCategory(article.category)}</span>
         <span aria-hidden="true">·</span>
         <time dateTime={article.publishedAt}>{formatDate(article.publishedAt)}</time>
       </div>
       <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">{article.title}</h1>
       <p className="text-lg text-zinc-600 dark:text-zinc-400">{article.excerpt}</p>
-      <p className="text-sm font-medium">By {article.author.name}</p>
+      <p className="text-sm font-medium">Written by {article.author.name}</p>
       <div className="relative aspect-[16/10] overflow-hidden rounded-lg bg-zinc-100 dark:bg-zinc-900">
         <Image
           src={article.image}
@@ -81,8 +84,8 @@ export default function ArticleLayout({ children, params }: LayoutProps<"/articl
         {children}
       </article>
       <section>
-        <h2 className="mb-6 text-2xl font-semibold">Trending</h2>
-        <Suspense fallback={<TrendingSkeleton />}>
+        <h2 className="mb-6 text-2xl font-semibold">Trending now</h2>
+        <Suspense fallback={<ArticleGridSkeleton count={4} columns={4} />}>
           <Trending slug={params.then((p) => p.slug)} />
         </Suspense>
       </section>

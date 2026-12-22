@@ -1,4 +1,4 @@
-import type { ContentBlock } from "../lib/api";
+import type { ContentBlock } from "@/lib/api/articles";
 
 const INLINE = /(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\([^)]+\))/;
 

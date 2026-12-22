@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { SUBSCRIPTION_COOKIE } from "./lib/subscription";
+import { SUBSCRIPTION_COOKIE } from "@/lib/session";
 
 // Optimistic cookie check: subscribing is free and anonymous, so a forged cookie gains nothing.
 export function proxy(request: NextRequest) {

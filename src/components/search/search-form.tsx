@@ -2,7 +2,7 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
-import type { Category } from "../lib/api";
+import type { Category } from "@/lib/api/articles";
 
 const MIN_CHARS = 3;
 const DEBOUNCE_MS = 300;
@@ -56,12 +56,12 @@ export default function SearchForm({ categories }: { categories: Category[] }) {
       className="flex flex-col gap-3 sm:flex-row"
     >
       <label className="relative flex-1">
-        <span className="sr-only">Search articles</span>
+        <span className="sr-only">Keyword</span>
         <input
           type="search"
           value={query}
           onChange={(e) => onQueryChange(e.target.value)}
-          placeholder="Search articles…"
+          placeholder="Search by keyword…"
           className="h-11 w-full rounded-md border border-zinc-300 bg-white px-3 text-base outline-none focus:border-zinc-500 dark:border-zinc-700 dark:bg-zinc-950"
         />
         {isPending && (
@@ -71,7 +71,7 @@ export default function SearchForm({ categories }: { categories: Category[] }) {
         )}
       </label>
       <label>
-        <span className="sr-only">Category</span>
+        <span className="sr-only">Topic</span>
         <select
           value={category}
           onChange={(e) => {
@@ -80,7 +80,7 @@ export default function SearchForm({ categories }: { categories: Category[] }) {
           }}
           className="h-11 w-full rounded-md border border-zinc-300 bg-white px-3 text-base sm:w-48 dark:border-zinc-700 dark:bg-zinc-950"
         >
-          <option value="">All categories</option>
+          <option value="">All topics</option>
           {categories.map((c) => (
             <option key={c.slug} value={c.slug}>
               {c.name}

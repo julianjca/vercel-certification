@@ -1,18 +1,17 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import ArticleCard from "../../components/article-card";
-import SearchForm from "../../components/search-form";
-import { getArticles, getCategories } from "../../lib/api";
+import ArticleGrid, { ArticleGridSkeleton } from "@/components/articles/article-grid";
+import SearchForm from "@/components/search/search-form";
+import { getArticles, getCategories } from "@/lib/api/articles";
+import { site } from "@/lib/site";
 
-const description = "Search Vercel Daily articles by keyword and category.";
+const description = `Find ${site.name} stories by keyword or topic.`;
 
 export const metadata: Metadata = {
   title: "Search",
   description,
-  openGraph: { type: "website", siteName: "Vercel Daily", title: "Search | Vercel Daily", description, url: "/search" },
+  openGraph: { type: "website", siteName: site.name, title: `Search | ${site.name}`, description, url: "/search" },
 };
-
-const grid = "grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3";
 
 async function SearchControls() {
   return <SearchForm categories={await getCategories()} />;
@@ -21,12 +20,12 @@ async function SearchControls() {
 async function Results({ searchParams }: Pick<PageProps<"/search">, "searchParams">) {
   const { q, category } = await searchParams;
   const query = typeof q === "string" ? q.trim() : "";
-  const cat = typeof category === "string" ? category : "";
+  const topic = typeof category === "string" ? category : "";
 
   // Keyed so every new search swaps back to the skeleton while it loads.
   return (
-    <Suspense key={`${query}|${cat}`} fallback={<ResultsSkeleton />}>
-      <ResultList query={query} category={cat} />
+    <Suspense key={`${query}|${topic}`} fallback={<ArticleGridSkeleton count={3} />}>
+      <ResultList query={query} category={topic} />
     </Suspense>
   );
 }
@@ -42,41 +41,27 @@ async function ResultList({ query, category }: { query: string; category: string
   return (
     <section aria-live="polite">
       <h2 className="mb-6 text-lg font-semibold">
-        {searching ? `${articles.length} result${articles.length === 1 ? "" : "s"}` : "Recent articles"}
+        {searching ? `${articles.length} ${articles.length === 1 ? "match" : "matches"}` : "Latest stories"}
       </h2>
       {articles.length === 0 ? (
         <p className="rounded-lg border border-dashed border-zinc-300 p-10 text-center text-zinc-500 dark:border-zinc-700">
-          No articles match {query ? <>&ldquo;{query}&rdquo;</> : "this filter"}. Try a different keyword or category.
+          Nothing matched {query ? <>&ldquo;{query}&rdquo;</> : "that topic"}. Try another keyword or topic.
         </p>
       ) : (
-        <div className={grid}>
-          {articles.map((article) => (
-            <ArticleCard key={article.id} article={article} />
-          ))}
-        </div>
+        <ArticleGrid articles={articles} />
       )}
     </section>
-  );
-}
-
-function ResultsSkeleton() {
-  return (
-    <div className={grid}>
-      {Array.from({ length: 3 }, (_, i) => (
-        <div key={i} className="h-64 animate-pulse rounded-lg bg-zinc-200 dark:bg-zinc-900" />
-      ))}
-    </div>
   );
 }
 
 export default function SearchPage({ searchParams }: PageProps<"/search">) {
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-8 px-4 py-10">
-      <h1 className="text-3xl font-semibold tracking-tight">Search</h1>
+      <h1 className="text-3xl font-semibold tracking-tight">Search the archive</h1>
       <Suspense fallback={<div className="h-11" />}>
         <SearchControls />
       </Suspense>
-      <Suspense fallback={<ResultsSkeleton />}>
+      <Suspense fallback={<ArticleGridSkeleton count={3} />}>
         <Results searchParams={searchParams} />
       </Suspense>
     </div>

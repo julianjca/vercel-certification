@@ -1,8 +1,9 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import ArticleBody, { ArticleBodySkeleton } from "../../../../components/article-body";
-import SubscribeButton from "../../../../components/subscribe-button";
-import { getArticle } from "../../../../lib/api";
+import ArticleBody, { ArticleBodySkeleton } from "@/components/articles/article-body";
+import SubscribeButton from "@/components/subscription/subscribe-button";
+import { getArticle } from "@/lib/api/articles";
+import { site } from "@/lib/site";
 
 async function Teaser({ params }: Pick<PageProps<"/articles/[slug]/paywall">, "params">) {
   const article = await getArticle((await params).slug);
@@ -25,9 +26,10 @@ export default function PaywallPage({ params }: PageProps<"/articles/[slug]/payw
         <Teaser params={params} />
       </Suspense>
       <div className="flex flex-col items-start gap-4 rounded-lg border border-zinc-200 bg-zinc-50 p-6 dark:border-zinc-800 dark:bg-zinc-950">
-        <h2 className="text-xl font-semibold">Subscribe to keep reading</h2>
+        <h2 className="text-xl font-semibold">The rest of this story is for subscribers</h2>
         <p className="text-zinc-600 dark:text-zinc-400">
-          Get full access to every Vercel Daily article. It&apos;s free, and you can unsubscribe at any time.
+          Subscribe for free to finish this article and read everything else on {site.name}. No account needed, and
+          you can cancel whenever you like.
         </p>
         <SubscribeButton subscribed={false} />
       </div>

@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useTransition } from "react";
-import { subscribe, unsubscribe } from "../app/actions";
+import { subscribe, unsubscribe } from "@/actions/subscription";
 
 export default function SubscribeButton({ subscribed }: { subscribed: boolean }) {
   const router = useRouter();

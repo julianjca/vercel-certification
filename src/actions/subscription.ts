@@ -1,8 +1,8 @@
 "use server";
 
 import { cookies } from "next/headers";
-import { createSubscription, setSubscriptionActive } from "../lib/api";
-import { SUBSCRIPTION_COOKIE } from "../lib/subscription";
+import { createSubscription, setSubscriptionActive } from "@/lib/api/subscriptions";
+import { SUBSCRIPTION_COOKIE } from "@/lib/session";
 
 export async function subscribe() {
   const token = await createSubscription();

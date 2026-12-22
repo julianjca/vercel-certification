@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import ArticleCard from "../components/article-card";
-import BreakingNews, { BreakingNewsSkeleton } from "../components/breaking-news";
-import Hero from "../components/hero";
-import { getArticles } from "../lib/api";
-
-const description = "The latest Vercel product news, engineering deep dives, and customer stories.";
+import ArticleGrid from "@/components/articles/article-grid";
+import BreakingNews, { BreakingNewsSkeleton } from "@/components/home/breaking-news";
+import Hero from "@/components/home/hero";
+import { getArticles } from "@/lib/api/articles";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: { absolute: "Vercel Daily — News for people who ship on the web" },
-  description,
-  openGraph: { type: "website", siteName: "Vercel Daily", title: "Vercel Daily", description, url: "/" },
+  title: { absolute: `${site.name}: Everything shipping on Vercel` },
+  description: site.description,
+  openGraph: { type: "website", siteName: site.name, title: site.name, description: site.description, url: "/" },
 };
 
 export default async function Home() {
@@ -22,13 +21,9 @@ export default async function Home() {
         <BreakingNews />
       </Suspense>
       <Hero story={featured[0]} />
-      <section id="featured" className="scroll-mt-20">
-        <h2 className="mb-6 text-2xl font-semibold">Featured articles</h2>
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {featured.map((article) => (
-            <ArticleCard key={article.id} article={article} />
-          ))}
-        </div>
+      <section id="top-stories" className="scroll-mt-20">
+        <h2 className="mb-6 text-2xl font-semibold">Top stories</h2>
+        <ArticleGrid articles={featured} />
       </section>
     </div>
   );
